@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><title>ShopKart - Basics</title><style>body{font-family:Arial;padding:20px}input,button{padding:8px;margin:5px}.product{border:1px solid #ccc;padding:10px;margin:10px;display:inline-block;width:200px}#cart{border:2px solid green;padding:10px;margin-top:20px}.hidden{display:none}</style></head>
+<body>
+<h1>ShopKart - E-Commerce Basics for QA Testing</h1>
+<div id="loginCard"><h2>Login</h2><input id="username" placeholder="Username - try manoj"><input id="password" type="password" placeholder="Password - try pass123"><button id="loginBtn" onclick="login()">Login</button><p id="loginMsg"></p><p id="loginError" style="color:red"></p></div>
+<div id="dashboardCard" class="hidden"><h2>Welcome <span id="welcomeUser"></span></h2><p>Balance / Dashboard</p>
+<h3>Search</h3><input id="searchBox" placeholder="Search iPhone, Shoes, Watch"><button id="searchBtn" onclick="search()">Search</button><p id="searchMsg"></p>
+<div id="products">
+<div class="product" data-name="iPhone 15"><h3>iPhone 15</h3><p>Price: <span class="price">70000</span></p><button class="addBtn" onclick="addToCart('iPhone 15',70000)">Add to Cart</button></div>
+<div class="product" data-name="Nike Shoes"><h3>Nike Shoes</h3><p>Price: <span class="price">3000</span></p><button class="addBtn" onclick="addToCart('Nike Shoes',3000)">Add to Cart</button></div>
+<div class="product" data-name="Smart Watch"><h3>Smart Watch</h3><p>Price: <span class="price">2500</span></p><button class="addBtn" onclick="addToCart('Smart Watch',2500)">Add to Cart</button></div>
+<div class="product" data-name="Laptop"><h3>Laptop</h3><p>Price: <span class="price">55000</span></p><button class="addBtn" onclick="addToCart('Laptop',55000)">Add to Cart</button></div>
+</div>
+<div id="cart"><h3>Cart</h3><p id="cartItems">Cart is empty</p><p>Total: Rs <span id="cartTotal">0</span></p><input id="coupon" placeholder="Coupon - try SAVE10"><button id="applyCouponBtn" onclick="applyCoupon()">Apply Coupon</button><p id="couponMsg"></p></div>
+<h3>Checkout - Address</h3><input id="pincode" placeholder="Pincode"><input id="address" placeholder="Address"><button id="checkoutBtn" onclick="checkout()">Checkout</button><p id="checkoutMsg"></p>
+<h3>Payment</h3><select id="paymentMethod"><option>UPI</option><option>Card</option><option>COD</option><option>NetBanking</option></select><input id="otp" placeholder="OTP - try 123456"><button id="payBtn" onclick="pay()">Pay Now</button><p id="paymentSuccess" style="color:green"></p><p id="paymentError" style="color:red"></p>
+<h3>Order</h3><button id="trackBtn" onclick="track()">Track Order</button><button id="cancelBtn" onclick="cancel()">Cancel Order</button><p id="orderMsg"></p>
+</div>
+<script>
+let total=0, cart=[];
+function login(){let u=document.getElementById('username').value,p=document.getElementById('password').value;if(u=='manoj'&&p=='pass123'){document.getElementById('loginCard').style.display='none';document.getElementById('dashboardCard').classList.remove('hidden');document.getElementById('welcomeUser').innerText=u;document.getElementById('loginMsg').innerText='Login Successful';}else{document.getElementById('loginError').innerText='Invalid Username or Password';}}
+function search(){let q=document.getElementById('searchBox').value.toLowerCase();let found=false;document.querySelectorAll('.product').forEach(el=>{let n=el.dataset.name.toLowerCase();if(n.includes(q)||q==''){el.style.display='inline-block';found=true;}else{el.style.display='none';}});document.getElementById('searchMsg').innerText=found?'Showing results for '+q:'No products found';}
+function addToCart(name,price){cart.push(name);total+=price;document.getElementById('cartItems').innerText=cart.join(', ');document.getElementById('cartTotal').innerText=total;}
+function applyCoupon(){let c=document.getElementById('coupon').value;if(c=='SAVE10'){total=total*0.9;document.getElementById('cartTotal').innerText=total;document.getElementById('couponMsg').innerText='Coupon Applied - 10% Off';}else{document.getElementById('couponMsg').innerText='Invalid Coupon';}}
+function checkout(){let pin=document.getElementById('pincode').value;if(pin.length!=6){document.getElementById('checkoutMsg').innerText='Invalid Pincode';}else{document.getElementById('checkoutMsg').innerText='Address Saved - Proceed to Payment';}}
+function pay(){let otp=document.getElementById('otp').value;if(otp=='123456'){document.getElementById('paymentSuccess').innerText='Payment Successful - Order Placed';document.getElementById('paymentError').innerText='';}else{document.getElementById('paymentError').innerText='Payment Failed - Invalid OTP';document.getElementById('paymentSuccess').innerText='';}}
+function track(){document.getElementById('orderMsg').innerText='Order Status: Out for Delivery';}
+function cancel(){document.getElementById('orderMsg').innerText='Order Cancelled - Refund Initiated';}
+</script></body></html>
